@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Suspense } from "react";
+import { translateAuthError } from "@/lib/utils";
 
 async function ErrorContent({
   searchParams,
@@ -11,13 +11,9 @@ async function ErrorContent({
   return (
     <>
       {params?.error ? (
-        <p className="text-sm text-muted-foreground">
-          Code error: {params.error}
-        </p>
+        <p className="pix-error">错误详情：{translateAuthError(params.error)}</p>
       ) : (
-        <p className="text-sm text-muted-foreground">
-          An unspecified error occurred.
-        </p>
+        <p className="pix-muted">发生了一个未知错误。</p>
       )}
     </>
   );
@@ -29,22 +25,16 @@ export default function Page({
   searchParams: Promise<{ error: string }>;
 }) {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                Sorry, something went wrong.
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Suspense>
-                <ErrorContent searchParams={searchParams} />
-              </Suspense>
-            </CardContent>
-          </Card>
+    <div className="pix-auth-inner">
+      <div className="card">
+        <div className="auth-head">
+          <div className="title-en">ERROR</div>
+          <h1 className="title-cn">出错了</h1>
+          <p className="subtitle">抱歉，操作过程中出现了问题。</p>
         </div>
+        <Suspense>
+          <ErrorContent searchParams={searchParams} />
+        </Suspense>
       </div>
     </div>
   );

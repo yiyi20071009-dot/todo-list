@@ -66,3 +66,625 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ============ 像素风设计系统（首页 + 登录/注册等共用） ============ */
+@font-face {
+  font-family: "Zpix";
+  src: url("https://cdn.jsdelivr.net/gh/SolidZORO/zpix-pixel-font@3.1.11/dist/zpix.ttf")
+    format("truetype");
+  font-display: swap;
+}
+
+.pix {
+  min-height: 100vh;
+  box-sizing: border-box;
+  color: #1c1911;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.5;
+  /* 奶油纸色 + 8px 棋盘抖动点阵纹理（硬边、无抗锯齿） */
+  background-color: #f5f0e8;
+  background-image: linear-gradient(
+      45deg,
+      #e4dccb 25%,
+      transparent 25%,
+      transparent 75%,
+      #e4dccb 75%
+    ),
+    linear-gradient(
+      45deg,
+      #e4dccb 25%,
+      transparent 25%,
+      transparent 75%,
+      #e4dccb 75%
+    );
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+.pix * {
+  box-sizing: border-box;
+}
+
+.pix .wrap {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px 56px;
+}
+
+/* ---------- 标题 ---------- */
+.pix .head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.pix .title-en {
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  color: #e8634a;
+  margin-bottom: 12px;
+}
+.pix .title-cn {
+  font-family: "Zpix", ui-sans-serif, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+.pix .subtitle {
+  font-size: 14px;
+  line-height: 24px;
+  color: #7a7468;
+  margin: 8px 0 0;
+}
+.pix .auth-head {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* ---------- 输入框 ---------- */
+.pix .input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: #1c1911;
+  padding: 12px;
+  background: #faf6ef;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  box-shadow: inset 2px 2px 0 rgba(28, 25, 17, 0.06);
+  outline: none;
+}
+.pix .input::placeholder {
+  color: #7a7468;
+}
+.pix .input:focus {
+  border-color: #e8634a;
+  box-shadow: inset 2px 2px 0 rgba(232, 99, 74, 0.18);
+}
+
+/* ---------- 按钮 ---------- */
+.pix .btn {
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: #1c1911;
+  background: #faf6ef;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgba(28, 25, 17, 0.2);
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+.pix .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 rgba(28, 25, 17, 0.22);
+}
+.pix .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(28, 25, 17, 0.2);
+}
+.pix .btn:focus-visible {
+  outline: 2px solid #e8634a;
+  outline-offset: 2px;
+}
+.pix .btn-accent {
+  background: #e8634a;
+  color: #faf6ef;
+}
+.pix .btn.full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- 智能输入框（单行：输入框 + 两个胶囊按钮） ---------- */
+.pix .add-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pix .add-row .input {
+  flex: 1 1 auto;
+  width: auto;
+}
+/* 输入框容器：包裹 input + 内嵌麦克风按钮 */
+.pix .input-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+.pix .input-wrap .input {
+  width: 100%;
+  padding-right: 44px;
+}
+.pix .input-wrap.rec .input {
+  border-color: #c0392b;
+  box-shadow: 2px 2px 0 #c0392b;
+}
+/* 麦克风按钮：绝对定位在输入框右侧内嵌 */
+.pix .mic-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #2c2c2c;
+  border-radius: 50%;
+  background: #faf6ef;
+  color: #2c2c2c;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  z-index: 1;
+}
+.pix .mic-btn:hover:not(:disabled) {
+  background: #e8e0d0;
+}
+.pix .mic-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.pix .mic-btn.rec {
+  background: #c0392b;
+  color: #faf6ef;
+  border-color: #962d22;
+  animation: rec-pulse 1.2s ease-in-out infinite;
+}
+.pix .mic-btn.busy {
+  background: #3a7ca5;
+  color: #faf6ef;
+  border-color: #2a5d80;
+}
+@keyframes rec-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(192, 57, 43, 0); }
+}
+.pix .add-btns {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+/* 胶囊按钮：圆角 + 图标文字，风格与硬边像素卡统一（保留描边/投影） */
+.pix .btn-pill {
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+.pix .btn-ai {
+  background: #6b5b95;
+  color: #faf6ef;
+  border-color: #4e3f78;
+}
+.pix .btn-ai:hover {
+  background: #5a4c80;
+  color: #faf6ef;
+}
+
+/* ---------- 卡片上的截止时间 / 优先级标签 ---------- */
+.pix .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.pix .tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 3px 10px;
+  border: 2px solid #1c1911;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 rgba(28, 25, 17, 0.18);
+}
+.pix .tag-高 {
+  background: #f3b0a6;
+  color: #1c1911;
+}
+.pix .tag-中 {
+  background: #f6dca0;
+  color: #1c1911;
+}
+.pix .tag-低 {
+  background: #cfe3d4;
+  color: #1c1911;
+}
+.pix .tag-due {
+  background: #d7e5ef;
+  color: #1c1911;
+}
+
+/* ---------- 徽章 ---------- */
+.pix .meta {
+  margin-bottom: 16px;
+}
+.pix .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #1c1911;
+  background: #fbe8a6;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  padding: 6px 12px;
+  box-shadow: 3px 3px 0 rgba(28, 25, 17, 0.18);
+}
+
+/* ---------- 列表 / 便签卡片 ---------- */
+.pix .list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pix .card {
+  position: relative;
+  background: #faf6ef;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  padding: 16px;
+  box-shadow: 4px 4px 0 rgba(28, 25, 17, 0.18);
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+  /* 不加 fill:both，避免动画结束后锁定 transform 导致 hover 上移失效 */
+  animation: pixPop 0.22s steps(4);
+}
+/* 错落：用阴影错位模拟手账贴纸（仅列表内） */
+.pix .list .card:nth-child(2n) {
+  box-shadow: 5px 3px 0 rgba(28, 25, 17, 0.18);
+  margin-top: 4px;
+}
+.pix .list .card:nth-child(3n) {
+  box-shadow: 3px 5px 0 rgba(28, 25, 17, 0.18);
+}
+.pix .list .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0 rgba(28, 25, 17, 0.22);
+}
+/* 像素胶带贴纸 */
+.pix .card::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 14px;
+  background: rgba(123, 116, 104, 0.32);
+  border-top: 2px solid rgba(28, 25, 17, 0.2);
+  border-bottom: 2px solid rgba(28, 25, 17, 0.2);
+}
+.pix .card-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pix .card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pix .check {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf6ef;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  box-shadow: 2px 2px 0 rgba(28, 25, 17, 0.18);
+  cursor: pointer;
+  transition: transform 0.1s steps(2), background 0.1s steps(2);
+}
+.pix .check:hover {
+  transform: translateY(-1px);
+}
+.pix .check.done {
+  background: #e8634a;
+}
+.pix .todo-text {
+  font-size: 16px;
+  line-height: 24px;
+  color: #1c1911;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.pix .todo-text.done {
+  text-decoration: line-through;
+  color: #7a7468;
+  opacity: 0.65;
+}
+.pix .edit-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: #1c1911;
+  padding: 8px;
+  background: #faf6ef;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  box-shadow: inset 2px 2px 0 rgba(28, 25, 17, 0.08);
+  outline: none;
+}
+.pix .edit-input:focus {
+  border-color: #e8634a;
+}
+.pix .card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pix .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #faf6ef;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  cursor: pointer;
+  color: #1c1911;
+  box-shadow: 2px 2px 0 rgba(28, 25, 17, 0.18);
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+.pix .icon-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 rgba(28, 25, 17, 0.2);
+}
+.pix .icon-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(28, 25, 17, 0.18);
+}
+.pix .icon-btn.danger:hover {
+  background: #e8634a;
+  color: #faf6ef;
+}
+.pix .icon-btn.ok:hover {
+  background: #6b9e7a;
+  color: #faf6ef;
+}
+
+/* ---------- 配图（缩略图 / 移除 / 上传转圈） ---------- */
+.pix .img-wrap {
+  position: relative;
+  margin-top: 12px;
+  width: 100%;
+}
+.pix .img-thumb {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 rgba(28, 25, 17, 0.18);
+  background: #faf6ef;
+}
+.pix .img-skeleton {
+  height: 120px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #ece4d4 0,
+    #ece4d4 8px,
+    #f5f0e8 8px,
+    #f5f0e8 16px
+  );
+}
+.pix .img-failed {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #7a7468;
+  font-family: "Zpix", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.pix .img-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf6ef;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  color: #1c1911;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(28, 25, 17, 0.18);
+}
+.pix .img-remove:hover {
+  background: #e8634a;
+  color: #faf6ef;
+}
+.pix .spin {
+  animation: pixSpin 1s steps(8) infinite;
+}
+@keyframes pixSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 空列表 ---------- */
+.pix .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: #7a7468;
+  font-family: "Zpix", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  padding: 32px 16px;
+  background: #faf6ef;
+  border: 2px dashed #7a7468;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(28, 25, 17, 0.12);
+}
+
+/* ---------- 表单字段（登录/注册/找回密码等） ---------- */
+.pix .field {
+  margin-bottom: 16px;
+}
+.pix .label {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #1c1911;
+  margin-bottom: 6px;
+}
+.pix .label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.pix .label-row .label {
+  margin-bottom: 0;
+}
+.pix .link-accent {
+  color: #1c1911;
+  font-size: 13px;
+  line-height: 20px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pix .link-accent:hover {
+  color: #e8634a;
+}
+.pix .pix-error {
+  color: #e8634a;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 4px 0 12px;
+}
+.pix .pix-muted {
+  color: #7a7468;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pix .form-foot {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: #7a7468;
+}
+
+/* ---------- 认证页布局（顶部返回栏 + 居中容器） ---------- */
+.pix-topbar {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: #faf6ef;
+  border-bottom: 2px solid #1c1911;
+}
+.pix-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #1c1911;
+  text-decoration: none;
+  background: #faf6ef;
+  border: 2px solid #1c1911;
+  border-radius: 0;
+  padding: 6px 12px;
+  box-shadow: 3px 3px 0 rgba(28, 25, 17, 0.18);
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+}
+.pix-home-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 rgba(28, 25, 17, 0.22);
+}
+.pix-home-link:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 rgba(28, 25, 17, 0.18);
+}
+.pix-auth-body {
+  min-height: calc(100vh - 58px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 48px;
+}
+.pix-auth-inner {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ---------- 首页操作区（登录/注册按钮） ---------- */
+.pix .home-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* ---------- 入场动画 ---------- */
+@keyframes pixPop {
+  0% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pix .card {
+    animation: none;
+  }
+  .pix .btn,
+  .pix .check,
+  .pix .icon-btn,
+  .pix .pix-home-link {
+    transition: none;
+  }
+}

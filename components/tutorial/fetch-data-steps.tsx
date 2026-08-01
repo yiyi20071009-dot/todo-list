@@ -52,101 +52,93 @@ export default function Page() {
 export function FetchDataSteps() {
   return (
     <ol className="flex flex-col gap-6">
-      <TutorialStep title="Create some tables and insert some data">
+      <TutorialStep title="创建数据表并插入一些数据">
         <p>
-          Head over to the{" "}
+          前往你的 Supabase 项目的{" "}
           <a
             href="https://supabase.com/dashboard/project/_/editor"
             className="font-bold hover:underline text-foreground/80"
             target="_blank"
             rel="noreferrer"
           >
-            Table Editor
+            表编辑器
           </a>{" "}
-          for your Supabase project to create a table and insert some example
-          data. If you&apos;re stuck for creativity, you can copy and paste the
-          following into the{" "}
+          创建一张表并插入一些示例数据。如果一时没灵感，可以把下面这段直接粘贴到{" "}
           <a
             href="https://supabase.com/dashboard/project/_/sql/new"
             className="font-bold hover:underline text-foreground/80"
             target="_blank"
             rel="noreferrer"
           >
-            SQL Editor
+            SQL 编辑器
           </a>{" "}
-          and click RUN!
+          里，然后点击「运行」！
         </p>
         <CodeBlock code={create} />
       </TutorialStep>
 
-      <TutorialStep title="Enable Row Level Security (RLS)">
+      <TutorialStep title="开启行级安全（RLS）">
         <p>
-          Supabase enables Row Level Security (RLS) by default. To query data
-          from your <code>notes</code> table, you need to add a policy. You can
-          do this in the{" "}
+          Supabase 默认开启行级安全（RLS）。要查询 <code>notes</code>{" "}
+          表里的数据，你需要先添加一条策略。可以在{" "}
           <a
             href="https://supabase.com/dashboard/project/_/editor"
             className="font-bold hover:underline text-foreground/80"
             target="_blank"
             rel="noreferrer"
           >
-            Table Editor
+            表编辑器
           </a>{" "}
-          or via the{" "}
+          或{" "}
           <a
             href="https://supabase.com/dashboard/project/_/sql/new"
             className="font-bold hover:underline text-foreground/80"
             target="_blank"
             rel="noreferrer"
           >
-            SQL Editor
-          </a>
-          .
+            SQL 编辑器
+          </a>{" "}
+          中完成。
         </p>
-        <p>
-          For example, you can run the following SQL to allow public read
-          access:
-        </p>
+        <p>例如，运行下面这段 SQL 即可允许公开读取：</p>
         <CodeBlock code={rls} />
         <p>
-          You can learn more about RLS in the{" "}
+          想深入了解 RLS，可以查看{" "}
           <a
             href="https://supabase.com/docs/guides/auth/row-level-security"
             className="font-bold hover:underline text-foreground/80"
             target="_blank"
             rel="noreferrer"
           >
-            Supabase docs
+            Supabase 文档
           </a>
-          .
+          。
         </p>
       </TutorialStep>
 
-      <TutorialStep title="Query Supabase data from Next.js">
+      <TutorialStep title="在 Next.js 中查询 Supabase 数据">
         <p>
-          To create a Supabase client and query data from an Async Server
-          Component, create a new page.tsx file at{" "}
+          要在异步服务端组件中创建 Supabase 客户端并查询数据，请在{" "}
           <span className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-xs font-medium text-secondary-foreground border">
             /app/notes/page.tsx
           </span>{" "}
-          and add the following.
+          新建一个 page.tsx 文件，并加入以下内容。
         </p>
         <CodeBlock code={server} />
-        <p>Alternatively, you can use a Client Component.</p>
+        <p>或者，你也可以使用客户端组件。</p>
         <CodeBlock code={client} />
       </TutorialStep>
 
-      <TutorialStep title="Explore the Supabase UI Library">
+      <TutorialStep title="探索 Supabase UI 组件库">
         <p>
-          Head over to the{" "}
+          前往{" "}
           <a
             href="https://supabase.com/ui"
             className="font-bold hover:underline text-foreground/80"
           >
-            Supabase UI library
+            Supabase UI 组件库
           </a>{" "}
-          and try installing some blocks. For example, you can install a
-          Realtime Chat block by running:
+          试试安装一些区块。例如，运行下面命令即可安装一个实时聊天区块：
         </p>
         <CodeBlock
           code={
@@ -155,8 +147,8 @@ export function FetchDataSteps() {
         />
       </TutorialStep>
 
-      <TutorialStep title="Build in a weekend and scale to millions!">
-        <p>You&apos;re ready to launch your product to the world! 🚀</p>
+      <TutorialStep title="一个周末上线，轻松扩展到百万用户！">
+        <p>你已经准备好把产品推向世界了！🚀</p>
       </TutorialStep>
     </ol>
   );
